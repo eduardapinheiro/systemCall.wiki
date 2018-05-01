@@ -35,6 +35,7 @@ Obs: Você também pode baixá-lo diretamente no navegador: https://www.kernel.o
 Inclua a definição de chamada do sistema:
 
     #include<linux/kernel.h>
+
     // os parâmetros serão passados para este função quando o programa de usuário for 
     criado e verificará qual dos dois números é maior
 
@@ -51,7 +52,9 @@ Inclua a definição de chamada do sistema:
     else if(i==j){
     printk("Numeros iguais %d%d",i,j);
     }
+
     return 0; 
+
     }
 
 Salve. 
@@ -145,6 +148,7 @@ O que indica que sua chamada de sistema foi adicionada ao Kernel com sucesso.
     #include<stdio.h>
     #include<sys/syscall.h>
     #include<unistd.h>
+
     int main(){
 
     int a,b;
