@@ -53,7 +53,7 @@ Inclua a definição de chamada do sistema:
     }
   return 0;
   } 
-`
+
 Salve. 
 
 A função printk() é usada para imprimir mensagens em um arquivo de log do Kernel, e portanto só pode ser chamada do kernel.
