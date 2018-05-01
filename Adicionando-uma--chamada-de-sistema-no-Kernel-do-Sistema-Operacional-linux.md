@@ -50,8 +50,7 @@ Inclua a definição de chamada do sistema:
 
     else if(i==j){
     printk("Numeros iguais %d%d",i,j);
-    }
-   return 0; 
+    }return 0; 
 } 
 
 Salve. 
