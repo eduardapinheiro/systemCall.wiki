@@ -142,18 +142,24 @@ O que indica que sua chamada de sistema foi adicionada ao Kernel com sucesso.
 
 **PASSO 18: Para testar a chamada de sistema, crie um programa em sua pasta home chamada "maior.c" e digite o seguinte comando:**
 
- `int a,b;
-  printf("Informe o primeiro numero:");
-  scanf("%d",&a);
+#include<stdio.h>
+#include<sys/syscall.h>
+#include<unistd.h>
+int main(){
 
-  printf("Informe o segundo numero:");
-  scanf("%d",&b);
+    int a,b;
+    printf("Informe o primeiro numero:");
+    scanf("%d",&a);
 
-  long int amma = syscall(386,a,b);
+    printf("Informe o segundo numero:");
+    scanf("%d",&b);
 
-  printf(" Retorno %ld\n ", amma);
+    long int amma = syscall(386,a,b);
+    printf(" Retorno %ld\n ", amma);
 
-  return 0;`
+    return 0;
+
+}
 
 
 **PASSO 19: Compile o programa usando o seguinte comando:**
