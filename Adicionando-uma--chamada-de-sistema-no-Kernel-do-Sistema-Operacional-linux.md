@@ -102,7 +102,7 @@ Adicione a nova chamada de sistema (sys_MAIOR ()) à tabela de chamadas do siste
  
 Adicione a seguinte linha ao final do arquivo logo antes da declaração #endif:
 
-`asmlinkage long sys_maior(void); `
+`asmlinkage long sys_maior(int i, int j); `
 
 **PASSO 12: Antes de compilar o Kernel, você precisa instalar:**
 
@@ -115,19 +115,20 @@ Adicione a seguinte linha ao final do arquivo logo antes da declaração #endif:
 
 `make menuconfig`
 
-Após o comando acima, surgi uma janela pop-up e certifique se o ext4 estava selecionado e, em seguida, salve.
+Após o comando acima, vai surgir uma janela pop-up. Certifique se o ext4 estava selecionado e, em seguida, salve.
 
 **PASSO 14: Compile o kernel:**
 
 `cd /usr/src/linux-4.16.5/`
 `sudo make -j 5 KDEB_PKGVERSION=1.arbitrary-name deb-pkg`
 
-Ele irá criar alguns arquivos deb em / usr / src /.
+ Ele irá criar alguns arquivos deb em / usr / src /.
 
 **PASSO 15: Depois disso precisamos instalá-los:**
 
 `dpkg -i linux*.deb`
-`It will install new kernel on your system`
+
+Isto irá criar um novo kernel no seu sistema.
 
 **PASSO 16: Reinicie o seu sistema. Para verificar se o novo Kernel foi instalado ou não:**
 
