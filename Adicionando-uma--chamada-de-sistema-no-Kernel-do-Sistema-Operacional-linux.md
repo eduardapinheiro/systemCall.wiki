@@ -95,10 +95,12 @@ Adicione a nova chamada de sistema (sys_MAIOR ()) à tabela de chamadas do siste
 
 385 - É o número da chamada do sistema. No meu caso foi 385.
 
-**PASSO 11: Volte para o diretório linux-4.16.5 e adicione a nova chamada de sistema (sys_maior ()) no arquivo de cabeçalho de chamada do sistema:**
+**PASSO 11: Volte para o diretório linux-4.16.5 e adicione a nova chamada de sistema (sys_maior ()) no arquivo de cabeçalho de chamada do sistema:
+:**
 
 `cd  include/linux/ `
-`gedit syscalls.h `
+
+`sudo gedit syscalls.h `
  
 Adicione a seguinte linha ao final do arquivo logo antes da declaração #endif:
 
@@ -107,8 +109,11 @@ Adicione a seguinte linha ao final do arquivo logo antes da declaração #endif:
 **PASSO 12: Antes de compilar o Kernel, você precisa instalar:**
 
 `sudo apt-get install gcc`
+
 `sudo apt-get install libncurses5-dev`
+
 `sudo apt-get update`
+
 `sudo apt-get upgrade`
 
 **PASSO 13: Configure o Kernel:**
@@ -169,6 +174,7 @@ O que indica que sua chamada de sistema foi adicionada ao Kernel com sucesso.
 **PASSO 19: Compile o programa usando o seguinte comando:**
   
 ` gcc maior.c`
+
 ` ./a.out`
 
 Você verá a seguinte linha sendo impressa no terminal: 
