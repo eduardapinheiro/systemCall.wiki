@@ -161,9 +161,6 @@ return 0;
 
 }
 
-
-
-
 **PASSO 19: Compile o programa usando o seguinte comando:**
 
 `gcc maior.c`
