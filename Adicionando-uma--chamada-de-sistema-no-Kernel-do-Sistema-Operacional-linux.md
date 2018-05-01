@@ -161,7 +161,7 @@ O que indica que sua chamada de sistema foi adicionada ao Kernel com sucesso.
 
    return 0;
 
-   }``
+   }`
 
 **PASSO 19: Compile o programa usando o seguinte comando:**
 
