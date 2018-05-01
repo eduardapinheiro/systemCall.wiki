@@ -169,7 +169,7 @@ O que indica que sua chamada de sistema foi adicionada ao Kernel com sucesso.
 **PASSO 19: Compile o programa usando o seguinte comando:**
   
 ` gcc maior.c`
-` ./a.out``
+` ./a.out`
 
 Você verá a seguinte linha sendo impressa no terminal: 
 
