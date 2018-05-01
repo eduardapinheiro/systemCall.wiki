@@ -50,7 +50,8 @@ Inclua a definição de chamada do sistema:
 
     else if(i==j){
     printk("Numeros iguais %d%d",i,j);
-    }return 0; 
+    }
+return 0;
 } 
 
 Salve. 
@@ -142,23 +143,23 @@ O que indica que sua chamada de sistema foi adicionada ao Kernel com sucesso.
 **PASSO 18: Para testar a chamada de sistema, crie um programa em sua pasta home chamada "maior.c" e digite o seguinte comando:**
 
  `#include<stdio.h>
-#include<sys/syscall.h>
-#include<unistd.h>
-int main(){
+  #include<sys/syscall.h>
+  #include<unistd.h>
 
-int a,b;
-printf("Informe o primeiro numero:");
-scanf("%d",&a);
+  int main(){
 
-printf("Informe o segundo numero:");
-scanf("%d",&b);
+  int a,b;
+  printf("Informe o primeiro numero:");
+  scanf("%d",&a);
 
- long int amma = syscall(386,a,b);
+  printf("Informe o segundo numero:");
+  scanf("%d",&b);
 
-printf(" Retorno %ld\n ", amma);
+  long int amma = syscall(386,a,b);
 
-return 0;
+  printf(" Retorno %ld\n ", amma);
 
+  return 0;
 
 }`
 
