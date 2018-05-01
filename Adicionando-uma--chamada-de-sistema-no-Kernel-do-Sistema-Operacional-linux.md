@@ -6,29 +6,29 @@ O que foi usado?
 
 Vamos começar?
 
-PASSO 1: Abra o terminal e use o seguinte comando para baixar o Kernel:
+**PASSO 1: Abra o terminal e use o seguinte comando para baixar o Kernel:**
 
 `wget https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.16.5.tar.xz `
 
 Obs: Você também pode baixá-lo diretamente no navegador: https://www.kernel.org/. 
 
-PASSO 2: Extraia o código fonte do Kernel da pasta linux-4.16.5.tar.xz usando o seguinte comando:
+**PASSO 2: Extraia o código fonte do Kernel da pasta linux-4.16.5.tar.xz usando o seguinte comando:**
 
 `sudo tar -xvf linux-4.16.5.tar.xz -C/usr/src/ `
 
-PASSO 3: Depois de extrai-lo mude para o diretório de origem do Kernel:
+**PASSO 3: Depois de extrai-lo mude para o diretório de origem do Kernel:**
 
 `cd /usr/src/linux-4.16.5/ `
 
-PASSO 4: Crie um diretório chamado **maior**:
+**PASSO 4: Crie um diretório chamado **maior**:**
 
 ` sudo mkdir maior`
 
-PASSO 5: Altere para este diretório:
+**PASSO 5: Altere para este diretório:**
 
 `cd maior`
 
-PASSO 5: Crie um arquivo "maior.c":
+**PASSO 6: Crie um arquivo "maior.c":**
 
 `sudo gedit maior.c`
 
@@ -61,17 +61,17 @@ Salve.
 
 A função printk() é usada para imprimir mensagens em um arquivo de log do Kernel, e portanto só pode ser chamada do kernel.
 
-PASSO 6: Crie um Makefile no diretório Maior e adicione:
+**PASSO 7: Crie um Makefile no diretório Maior e adicione:**
 
 `obj-y := maior.o`
 
 Isso é para garantir que o arquivo maior.c seja compilado e incluído no código-fonte do kernel.
 
-PASSO 7: Volte para o diretório linux-4.16.5 e abra o Makefile:
+**PASSO 8: Volte para o diretório linux-4.16.5 e abra o Makefile:**
 
 `sudo gedit Makefile`
 
-PASSO 8: Vá para a linha de número 985 que diz:
+**PASSO 9: Vá para a linha de número 985 que diz:**
 
 `- “core-y + = kernel / certs/ mm / fs / ipc / security / crypto / block /“ `
 
@@ -81,7 +81,7 @@ Altere isto para:
 
 Salve.
 
-PASSO 9: Vá para o diretório:
+**PASSO 10: Vá para o diretório:**
 
 `cd arch/x86/entry/syscalls `
 
@@ -95,7 +95,7 @@ Adicione a nova chamada de sistema (sys_MAIOR ()) à tabela de chamadas do siste
 
 385 - É o número da chamada do sistema. No meu caso foi 385.
 
-PASSO 11: Volte para o diretório linux-4.16.5 e adicione a nova chamada de sistema (sys_maior ()) no arquivo de cabeçalho de chamada do sistema:
+**PASSO 11: Volte para o diretório linux-4.16.5 e adicione a nova chamada de sistema (sys_maior ()) no arquivo de cabeçalho de chamada do sistema:**
 
 `cd  include/linux/ `
 `gedit syscalls.h `
@@ -104,36 +104,36 @@ Adicione a seguinte linha ao final do arquivo logo antes da declaração #endif:
 
 `asmlinkage long sys_maior(void); `
 
-PASSO 12: Antes de compilar o Kernel, você precisa instalar:
+**PASSO 12: Antes de compilar o Kernel, você precisa instalar:**
 
 `sudo apt-get install gcc`
 `sudo apt-get install libncurses5-dev`
 `sudo apt-get update`
 `sudo apt-get upgrade`
 
-PASSO 13: Configure o Kernel:
+**PASSO 13: Configure o Kernel:**
 
 `make menuconfig`
 
 Após o comando acima, surgi uma janela pop-up e certifique se o ext4 estava selecionado e, em seguida, salve.
 
-PASSO 14: Compile o kernel: 
+**PASSO 14: Compile o kernel: **
 
 `cd /usr/src/linux-4.16.5/`
 `sudo make -j 5 KDEB_PKGVERSION=1.arbitrary-name deb-pkg`
 
 Ele irá criar alguns arquivos deb em / usr / src /.
 
-PASSO 15: Depois disso precisamos instalá-los: 
+**PASSO 15: Depois disso precisamos instalá-los: **
 
 `dpkg -i linux*.deb`
 `It will install new kernel on your system`
 
-PASSO 16: Reinicie o seu sistema. Para verificar se o novo Kernel foi instalado ou não:
+**PASSO 16: Reinicie o seu sistema. Para verificar se o novo Kernel foi instalado ou não:**
 
 `uname -r`
 
-PASSO 17: Para fazer a chamada do sistema que criamos:
+**PASSO 17: Para fazer a chamada do sistema que criamos:**
 
 `cat /proc/kallsyms | grep maior`
 
@@ -143,7 +143,7 @@ Você obterá a seguinte saída
 
 O que indica que sua chamada de sistema foi adicionada ao Kernel com sucesso.
 
-PASSO 18: Para testar a chamada de sistema, crie um programa em sua pasta home chamada "maior.c" e digite o seguinte comando:
+**PASSO 18: Para testar a chamada de sistema, crie um programa em sua pasta home chamada "maior.c" e digite o seguinte comando:**
 
 `  #include<sys/syscall.h>`
 ` #include<unistd.h>`
@@ -165,7 +165,7 @@ PASSO 18: Para testar a chamada de sistema, crie um programa em sua pasta home c
 
 `}`
 
-PASSO 19: Compile o programa usando o seguinte comando:
+**PASSO 19: Compile o programa usando o seguinte comando:**
 
 `gcc maior.c`
 `./a.out`
@@ -174,7 +174,7 @@ Você verá a seguinte linha sendo impressa no terminal:
 
 `Retorno 0.` 
 
-PASSO 20: Agora, para verificar a mensagem do kernel, você pode executar o seguinte comando:
+**PASSO 20: Agora, para verificar a mensagem do kernel, você pode executar o seguinte comando:**
 
 `dmesg`
 
