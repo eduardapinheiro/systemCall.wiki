@@ -34,28 +34,28 @@ Obs: Você também pode baixá-lo diretamente no navegador: https://www.kernel.o
 
 Inclua a definição de chamada do sistema:
 
-`#include<linux/kernel.h>`
+``#include<linux/kernel.h>``
 
-`// os parâmetros serão passados para este função quando o programa de usuário for criado e verificará qual `
- `dos dois números é maior`
+``// os parâmetros serão passados para este função quando o programa de usuário for criado e verificará qual ``
+ ``dos dois números é maior``
 
-`asmlinkage long sys_maior(int i, int j){`
+``asmlinkage long sys_maior(int i, int j){``
 
-`  if(i>j){`
-`  printk("Maior %d",i);`
-`}`
+``  if(i>j){``
+``  printk("Maior %d",i);``
+``}``
 
-`  else if(j>i) {`
-`  printk("Maior %d",j);`
-`}`
+``  else if(j>i) {``
+``  printk("Maior %d",j);``
+``}``
 
-`  else if(i==j){`
-`  printk("Numeros iguais %d%d",i,j);`
-`}`
+``  else if(i==j){``
+``  printk("Numeros iguais %d%d",i,j);``
+``}``
 
-`return 0;`
+``return 0;``
 
-`}`
+``}``
 
 Salve. 
 
