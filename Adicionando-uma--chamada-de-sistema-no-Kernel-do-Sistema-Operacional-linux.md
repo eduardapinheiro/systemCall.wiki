@@ -147,19 +147,21 @@ O que indica que sua chamada de sistema foi adicionada ao Kernel com sucesso.
 #include<unistd.h>
 int main(){
 
-    int a,b;
-    printf("Informe o primeiro numero:");
-    scanf("%d",&a);
+int a,b;
+printf("Informe o primeiro numero:");
+scanf("%d",&a);
 
-    printf("Informe o segundo numero:");
-    scanf("%d",&b);
+printf("Informe o segundo numero:");
+scanf("%d",&b);
 
-    long int amma = syscall(386,a,b);
-    printf(" Retorno %ld\n ", amma);
+ long int amma = syscall(386,a,b);
+ printf(" Retorno %ld\n ", amma);
 
-    return 0;
+return 0;
 
 }
+
+
 
 
 **PASSO 19: Compile o programa usando o seguinte comando:**
