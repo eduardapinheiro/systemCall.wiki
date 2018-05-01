@@ -143,7 +143,7 @@ O que indica que sua chamada de sistema foi adicionada ao Kernel com sucesso.
 **PASSO 18: Para testar a chamada de sistema, crie um programa em sua pasta home chamada "maior.c" e digite o seguinte comando:**
 
   `#include<sys/syscall.h>
-   #include<unistd.h>`
+   #include<unistd.h>
 
    int main(){ 
 
@@ -159,7 +159,7 @@ O que indica que sua chamada de sistema foi adicionada ao Kernel com sucesso.
    printf(" Retorno %ld\n ", amma); 
 
    return 0;
-  }`
+   }`
 
 **PASSO 19: Compile o programa usando o seguinte comando:**
 
