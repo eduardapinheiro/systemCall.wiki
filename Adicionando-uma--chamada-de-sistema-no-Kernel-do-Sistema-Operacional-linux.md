@@ -34,7 +34,7 @@ Obs: Você também pode baixá-lo diretamente no navegador: https://www.kernel.o
 
 Inclua a definição de chamada do sistema:
 
-   `#include<linux/kernel.h>
+`#include<linux/kernel.h>
     // os parâmetros serão passados para este função quando o programa de usuário for criado e verificará qual 
     dos dois números é maior
 
@@ -52,8 +52,8 @@ Inclua a definição de chamada do sistema:
     printk("Numeros iguais %d%d",i,j);
     }
   return 0;
-  }`
-
+  } 
+`
 Salve. 
 
 A função printk() é usada para imprimir mensagens em um arquivo de log do Kernel, e portanto só pode ser chamada do kernel.
