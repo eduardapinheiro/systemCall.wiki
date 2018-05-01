@@ -148,6 +148,7 @@ O que indica que sua chamada de sistema foi adicionada ao Kernel com sucesso.
    int main(){ 
 
    int a,b;
+
    printf("Informe o primeiro numero:");
    scanf("%d",&a);
 
@@ -159,7 +160,8 @@ O que indica que sua chamada de sistema foi adicionada ao Kernel com sucesso.
    printf(" Retorno %ld\n ", amma); 
 
    return 0;
-   }`
+
+   }``
 
 **PASSO 19: Compile o programa usando o seguinte comando:**
 
