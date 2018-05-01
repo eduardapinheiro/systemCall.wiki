@@ -34,7 +34,7 @@ Obs: Você também pode baixá-lo diretamente no navegador: https://www.kernel.o
 
 Inclua a definição de chamada do sistema:
 
-   `#include<linux/kernel.h>
+   ` #include<linux/kernel.h>
     // os parâmetros serão passados para este função quando o programa de usuário for criado e verificará qual 
     dos dois números é maior
 
