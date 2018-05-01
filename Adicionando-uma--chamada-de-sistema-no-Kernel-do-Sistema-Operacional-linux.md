@@ -114,7 +114,7 @@ Adicione a seguinte linha ao final do arquivo logo antes da declaração #endif:
 
 Após o comando acima, surgi uma janela pop-up e certifique se o ext4 estava selecionado e, em seguida, salve.
 
-**PASSO 14: Compile o kernel: **
+**PASSO 14: Compile o kernel:**
 
 `cd /usr/src/linux-4.16.5/`
 `sudo make -j 5 KDEB_PKGVERSION=1.arbitrary-name deb-pkg`
